@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Charithma Subasinghe — Personal Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Cormorant:ital,wght@0,300;0,400;0,500;1,300&family=Jost:wght@200;300;400&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Reset & Base ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0608;
+      --bg2: #0d0608;
+      --cream: #e8dfc8;
+      --cream-dim: #b5aa96;
+      --red: #8b1a1a;
+      --red-light: #a52020;
+      --red-accent: #c0392b;
+      --border: rgba(255,255,255,0.07);
+      --serif: 'Cormorant Garamond', 'Georgia', serif;
+      --sans: 'Jost', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--cream);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ─── Scrollbar ─── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--red); border-radius: 2px; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 48px;
+      transition: background 0.4s ease, padding 0.3s ease;
+    }
+
+    nav.scrolled {
+      background: rgba(10, 6, 8, 0.92);
+      backdrop-filter: blur(12px);
+      padding: 16px 48px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: var(--cream);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--sans);
+      font-size: 0.65rem;
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+      text-decoration: none;
+      transition: color 0.25s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1px;
+      background: var(--red-accent);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover { color: var(--cream); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      width: 24px; height: 1px;
+      background: var(--cream);
+      transition: all 0.3s;
+      display: block;
+    }
+
+    /* Mobile nav */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 99;
+      background: rgba(10,6,8,0.98);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      font-family: var(--serif);
+      font-size: 2rem;
+      font-weight: 300;
+      color: var(--cream);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      transition: color 0.2s;
+    }
+    .mobile-nav a:hover { color: var(--red-accent); }
+
+    /* ─── HERO ─── */
+    #home {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      padding: 0 24px;
+    }
+
+    .hero-gradient {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 55% at 30% 60%, rgba(100,10,10,0.55) 0%, transparent 70%),
+                  radial-gradient(ellipse 40% 40% at 70% 40%, rgba(80,8,8,0.3) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+    }
+
+    .hero-label {
+      font-family: var(--sans);
+      font-size: 0.6rem;
+      font-weight: 300;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp 1s 0.3s ease forwards;
+    }
+
+    .hero-name {
+      font-family: var(--serif);
+      font-size: clamp(3.5rem, 10vw, 7.5rem);
+      font-weight: 400;
+      line-height: 1.0;
+      color: var(--cream);
+      letter-spacing: -0.01em;
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 1s 0.5s ease forwards;
+    }
+
+    .hero-divider {
+      width: 48px;
+      height: 1px;
+      background: var(--red);
+      margin: 0 auto 28px;
+      opacity: 0;
+      animation: fadeIn 1s 0.8s ease forwards;
+    }
+
+    .hero-tagline {
+      font-family: var(--sans);
+      font-size: 0.65rem;
+      font-weight: 300;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+      line-height: 2.2;
+      opacity: 0;
+      animation: fadeUp 1s 0.9s ease forwards;
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 48px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      animation: fadeIn 1.2s 1.4s ease forwards;
+      cursor: pointer;
+    }
+
+    .scroll-indicator span {
+      font-family: var(--sans);
+      font-size: 0.55rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(to bottom, var(--cream-dim), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    /* ─── SECTION SHARED ─── */
+    section { padding: 120px 0; }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 48px;
+    }
+
+    .section-label {
+      font-family: var(--sans);
+      font-size: 0.6rem;
+      font-weight: 300;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--red-accent);
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--cream);
+      margin-bottom: 20px;
+    }
+
+    .section-rule {
+      width: 60px;
+      height: 1px;
+      background: var(--red);
+      margin-top: 20px;
+    }
+
+    /* ─── ABOUT ─── */
+    #about {
+      padding: 100px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-left {}
+
+    .about-heading {
+      font-family: var(--serif);
+      font-size: clamp(2.8rem, 5vw, 4.2rem);
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--cream);
+      margin-bottom: 20px;
+    }
+
+    .about-rule {
+      width: 48px;
+      height: 2px;
+      background: var(--red);
+      margin-bottom: 36px;
+    }
+
+    .about-lead {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 300;
+      line-height: 1.65;
+      color: var(--cream);
+      margin-bottom: 24px;
+    }
+
+    .about-body {
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      font-weight: 300;
+      line-height: 1.9;
+      color: var(--cream-dim);
+      margin-bottom: 40px;
+    }
+
+    .btn-group { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 14px 28px;
+      border: 1px solid var(--cream);
+      color: var(--cream);
+      font-family: var(--sans);
+      font-size: 0.6rem;
+      font-weight: 300;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.3s, color 0.3s;
+      cursor: pointer;
+      background: none;
+    }
+
+    .btn-primary:hover {
+      background: var(--cream);
+      color: var(--bg);
+    }
+
+    .btn-link {
+      font-family: var(--sans);
+      font-size: 0.6rem;
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+      text-decoration: none;
+      transition: color 0.25s;
+    }
+    .btn-link:hover { color: var(--cream); }
+
+    .about-image-wrap {
+      position: relative;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+    }
+
+    .about-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.9) contrast(1.05);
+      transition: transform 0.6s ease;
+    }
+
+    .about-image-wrap:hover img { transform: scale(1.03); }
+
+    /* Placeholder for about image */
+    .about-img-placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #1a0808 0%, #3d0a0a 40%, #1a0808 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-img-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 60% 30%, rgba(150,20,20,0.5) 0%, transparent 60%);
+    }
+
+    .silhouette-svg {
+      width: 55%;
+      height: auto;
+      position: relative;
+      z-index: 1;
+      opacity: 0.85;
+    }
+
+    /* ─── EXPERIENCE ─── */
+    #experience {
+      border-top: 1px solid var(--border);
+      background: rgba(255,255,255,0.01);
+    }
+
+    .experience-header { margin-bottom: 72px; }
+
+    .timeline { display: flex; flex-direction: column; gap: 0; }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 48px;
+      padding: 40px 0;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s;
+      position: relative;
+    }
+
+    .timeline-item:first-child { border-top: 1px solid var(--border); }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 2px;
+      background: transparent;
+      transition: background 0.3s;
+    }
+
+    .timeline-item:hover::before { background: var(--red); }
+
+    .timeline-left {}
+
+    .timeline-year {
+      font-family: var(--sans);
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      color: var(--cream-dim);
+      margin-bottom: 8px;
+    }
+
+    .timeline-org {
+      font-family: var(--serif);
+      font-size: 0.95rem;
+      font-weight: 400;
+      color: var(--red-accent);
+      font-style: italic;
+    }
+
+    .timeline-right {}
+
+    .timeline-role {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--cream);
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    .timeline-desc {
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 300;
+      line-height: 1.85;
+      color: var(--cream-dim);
+    }
+
+    /* ─── WRITING & MEDIA ─── */
+    #writing { border-top: 1px solid var(--border); }
+
+    .writing-header { margin-bottom: 60px; }
+
+    .articles-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+    }
+
+    .article-card {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--border);
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.3s, border-color 0.3s;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .article-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 2px;
+      background: var(--red);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .article-card:hover { background: rgba(255,255,255,0.04); }
+    .article-card:hover::before { transform: scaleX(1); }
+
+    .article-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .article-type {
+      font-family: var(--sans);
+      font-size: 0.55rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--red-accent);
+      font-weight: 300;
+    }
+
+    .article-year {
+      font-family: var(--sans);
+      font-size: 0.65rem;
+      color: var(--cream-dim);
+      font-weight: 300;
+    }
+
+    .article-title {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--cream);
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .article-publication {
+      font-family: var(--serif);
+      font-size: 0.85rem;
+      font-style: italic;
+      color: var(--cream-dim);
+      margin-bottom: 18px;
+    }
+
+    .article-excerpt {
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: rgba(181,170,150,0.8);
+      flex: 1;
+      margin-bottom: 28px;
+    }
+
+    .article-read {
+      font-family: var(--sans);
+      font-size: 0.6rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+      transition: color 0.25s;
+    }
+
+    .article-card:hover .article-read { color: var(--cream); }
+
+    /* ─── GALLERY ─── */
+    #gallery {
+      border-top: 1px solid var(--border);
+      background: rgba(255,255,255,0.01);
+    }
+
+    .gallery-header { margin-bottom: 60px; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .gallery-item {
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .gallery-item:first-child {
+      grid-column: span 2;
+      aspect-ratio: 16/9;
+    }
+
+    .gallery-placeholder {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.5s ease;
+      position: relative;
+    }
+
+    .gallery-item:hover .gallery-placeholder { transform: scale(1.05); }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0);
+      transition: background 0.3s;
+      display: flex;
+      align-items: flex-end;
+      padding: 24px;
+    }
+
+    .gallery-item:hover .gallery-overlay { background: rgba(0,0,0,0.5); }
+
+    .gallery-caption {
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--cream);
+      opacity: 0;
+      transition: opacity 0.3s;
+      text-transform: uppercase;
+    }
+
+    .gallery-item:hover .gallery-caption { opacity: 1; }
+
+    /* Gallery placeholder fills */
+    .g1 { background: linear-gradient(135deg, #1a0a0a 0%, #3d1010 50%, #1a0808 100%); }
+    .g2 { background: linear-gradient(135deg, #0d0808 0%, #2a0808 100%); }
+    .g3 { background: linear-gradient(135deg, #150808 0%, #350a0a 100%); }
+    .g4 { background: linear-gradient(135deg, #0a0808 0%, #200808 100%); }
+    .g5 { background: linear-gradient(135deg, #180808 0%, #3a0c0c 100%); }
+
+    /* ─── CONTACT ─── */
+    #contact {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 140px 0;
+    }
+
+    .contact-eyebrow {
+      font-family: var(--sans);
+      font-size: 0.6rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--red-accent);
+      margin-bottom: 28px;
+    }
+
+    .contact-title {
+      font-family: var(--serif);
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 400;
+      color: var(--cream);
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+
+    .contact-sub {
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 300;
+      color: var(--cream-dim);
+      letter-spacing: 0.08em;
+      margin-bottom: 56px;
+      max-width: 420px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .contact-email {
+      display: inline-block;
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--cream);
+      text-decoration: none;
+      border-bottom: 1px solid var(--red);
+      padding-bottom: 4px;
+      transition: color 0.25s, border-color 0.25s;
+      margin-bottom: 56px;
+    }
+
+    .contact-email:hover { color: var(--red-accent); border-color: transparent; }
+
+    .contact-socials {
+      display: flex;
+      justify-content: center;
+      gap: 36px;
+      flex-wrap: wrap;
+    }
+
+    .social-link {
+      font-family: var(--sans);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+      text-decoration: none;
+      transition: color 0.25s;
+    }
+
+    .social-link:hover { color: var(--cream); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .footer-name {
+      font-family: var(--serif);
+      font-size: 0.9rem;
+      color: var(--cream-dim);
+    }
+
+    .footer-copy {
+      font-family: var(--sans);
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      color: rgba(181,170,150,0.4);
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.5; transform: scaleY(1); }
+      50%       { opacity: 1;   transform: scaleY(1.15); }
+    }
+
+    /* Scroll-reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      nav { padding: 20px 24px; }
+      nav.scrolled { padding: 14px 24px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      .container { padding: 0 24px; }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+      .about-image-wrap {
+        aspect-ratio: 4/3;
+        order: -1;
+      }
+
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .articles-grid { grid-template-columns: 1fr; }
+
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-item:first-child { grid-column: span 2; }
+
+      footer { flex-direction: column; text-align: center; padding: 24px; }
+    }
+
+    @media (max-width: 600px) {
+      section { padding: 80px 0; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item:first-child { grid-column: span 1; }
+      .btn-group { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* ─── BIO / BACKGROUND ─── */
+    #bio { border-top: 1px solid var(--border); }
+
+    .bio-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .bio-sticky {
+      position: sticky;
+      top: 100px;
+    }
+
+    .bio-side-label {
+      font-family: var(--sans);
+      font-size: 0.6rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--red-accent);
+      margin-bottom: 20px;
+    }
+
+    .bio-side-title {
+      font-family: var(--serif);
+      font-size: 2.4rem;
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--cream);
+      margin-bottom: 20px;
+    }
+
+    .bio-side-rule {
+      width: 40px;
+      height: 1px;
+      background: var(--red);
+    }
+
+    .bio-blocks { display: flex; flex-direction: column; gap: 36px; }
+
+    .bio-block {
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bio-block:last-child { border-bottom: none; }
+
+    .bio-block-label {
+      font-family: var(--sans);
+      font-size: 0.55rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--red-accent);
+      margin-bottom: 14px;
+    }
+
+    .bio-block-text {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--cream);
+    }
+
+    .bio-block-text + .bio-block-subtext {
+      margin-top: 14px;
+    }
+
+    .bio-block-subtext {
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      font-weight: 300;
+      line-height: 1.9;
+      color: var(--cream-dim);
+    }
+
+    .bio-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .bio-tag {
+      display: inline-block;
+      padding: 6px 14px;
+      border: 1px solid var(--border);
+      font-family: var(--sans);
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+      transition: border-color 0.25s, color 0.25s;
+    }
+
+    .bio-tag:hover { border-color: var(--red); color: var(--cream); }
+
+    @media (max-width: 900px) {
+      .bio-grid { grid-template-columns: 1fr; gap: 48px; }
+      .bio-sticky { position: static; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ NAV ═══ -->
+  <nav id="mainNav">
+    <a href="#home" class="nav-logo">Charithma &nbsp; Subasinghe</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#writing">Writing &amp; Media</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#about" class="mob-link">About</a>
+    <a href="#experience" class="mob-link">Experience</a>
+    <a href="#writing" class="mob-link">Writing &amp; Media</a>
+    <a href="#gallery" class="mob-link">Gallery</a>
+    <a href="#contact" class="mob-link">Contact</a>
+  </div>
+
+  <!-- ═══ HERO ═══ -->
+  <section id="home">
+    <div class="hero-gradient"></div>
+    <div class="hero-content">
+      <p class="hero-label">Personal Portfolio</p>
+      <h1 class="hero-name">Charithma Subasinghe</h1>
+      <div class="hero-divider"></div>
+      <p class="hero-tagline">
+        Governance &amp; public policy · Advocacy &amp; programme management<br/>
+        International development &amp; human rights
+      </p>
+    </div>
+    <div class="scroll-indicator" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ═══ ABOUT ═══ -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-left reveal">
+          <p class="section-label">Personal Portfolio</p>
+          <h2 class="about-heading">Charithma<br/>Subasinghe</h2>
+          <div class="about-rule"></div>
+          <p class="about-lead">
+            Charithma Subasinghe is a governance and public policy practitioner with nearly four years of experience across advocacy, programme management and international development.
+          </p>
+          <p class="about-body">
+            Her work spans governance and anti-corruption, public policy, migration, human rights, youth advocacy and private-sector integrity, with a growing interest in how governments, institutions and political systems work, and how public policy shapes the societies around us.
+          </p>
+          <div class="btn-group">
+            <a href="#contact" class="btn-primary">Get in Touch</a>
+            <a href="#experience" class="btn-link">About Me →</a>
+          </div>
+        </div>
+
+        <div class="about-image-wrap reveal reveal-delay-2">
+          <!-- Dramatic UN chamber silhouette placeholder -->
+          <div class="about-img-placeholder">
+            <svg class="silhouette-svg" viewBox="0 0 200 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Body silhouette -->
+              <ellipse cx="100" cy="52" rx="22" ry="24" fill="#0d0505"/>
+              <path d="M68 100 Q70 72 100 68 Q130 72 132 100 L138 200 Q138 220 100 220 Q62 220 62 200 Z" fill="#0d0505"/>
+              <path d="M75 125 Q55 160 50 200 Q48 215 60 215 Q65 200 68 190 L80 160 Z" fill="#0d0505"/>
+              <path d="M125 125 Q145 160 150 200 Q152 215 140 215 Q135 200 132 190 L120 160 Z" fill="#0d0505"/>
+              <path d="M68 200 Q68 290 80 310 Q90 320 100 320 Q110 320 120 310 Q132 290 132 200 Z" fill="#0d0505"/>
+              <!-- hair bun -->
+              <ellipse cx="100" cy="30" rx="14" ry="10" fill="#0d0505"/>
+              <circle cx="100" cy="22" rx="8" ry="8" fill="#0d0505"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ EXPERIENCE ═══ -->
+  <section id="experience">
+    <div class="container">
+      <div class="experience-header reveal">
+        <p class="section-label">Experience</p>
+        <h2 class="section-title">Nearly four years<br/>in practice.</h2>
+        <div class="section-rule"></div>
+      </div>
+
+      <div class="timeline">
+
+        <div class="timeline-item reveal">
+          <div class="timeline-left">
+            <p class="timeline-year">Focus Area</p>
+            <p class="timeline-org">Governance &amp; Anti-Corruption</p>
+          </div>
+          <div class="timeline-right">
+            <h3 class="timeline-role">Policy Engagement &amp; Advocacy</h3>
+            <p class="timeline-desc">Working at the intersection of governance reform and anti-corruption, contributing to advocacy strategies and policy engagement that strengthen institutional accountability and public integrity.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal reveal-delay-1">
+          <div class="timeline-left">
+            <p class="timeline-year">Focus Area</p>
+            <p class="timeline-org">Migration &amp; Human Rights</p>
+          </div>
+          <div class="timeline-right">
+            <h3 class="timeline-role">Programme Coordination &amp; Stakeholder Engagement</h3>
+            <p class="timeline-desc">Coordinating programmes that address migration, displacement and human rights protection, with a focus on translating complex policy into meaningful action for affected communities.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal reveal-delay-2">
+          <div class="timeline-left">
+            <p class="timeline-year">Focus Area</p>
+            <p class="timeline-org">Youth Advocacy</p>
+          </div>
+          <div class="timeline-right">
+            <h3 class="timeline-role">Youth Mobilisation &amp; Campaign Development</h3>
+            <p class="timeline-desc">Developing and leading youth-focused advocacy campaigns and mobilisation efforts, building coalitions that amplify youth voices within international development and policy spaces.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal reveal-delay-3">
+          <div class="timeline-left">
+            <p class="timeline-year">Foundation</p>
+            <p class="timeline-org">KDU, Sri Lanka</p>
+          </div>
+          <div class="timeline-right">
+            <h3 class="timeline-role">BSc in Strategic Studies &amp; International Relations</h3>
+            <p class="timeline-desc">Academic grounding in international relations, public international law, international political economy, peace and conflict, diplomacy and foreign policy, and national security — from General Sir John Kotelawala Defence University.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ WRITING & MEDIA ═══ -->
+  <section id="writing">
+    <div class="container">
+      <div class="writing-header reveal">
+        <p class="section-label">Writing &amp; Media</p>
+        <h2 class="section-title">Selected writing,<br/>research &amp; conversations.</h2>
+        <div class="section-rule"></div>
+      </div>
+
+      <div class="articles-grid">
+
+        <a class="article-card reveal" href="#">
+          <div class="article-meta">
+            <span class="article-type">Policy</span>
+            <span class="article-year">2024</span>
+          </div>
+          <h3 class="article-title">Between Ideas and Implementation</h3>
+          <p class="article-publication">Governance &amp; Public Policy</p>
+          <p class="article-excerpt">On the gap between policy design and public action — how complex questions are understood, debated and ultimately translated into meaningful change.</p>
+          <span class="article-read">Read →</span>
+        </a>
+
+        <a class="article-card reveal reveal-delay-1" href="#">
+          <div class="article-meta">
+            <span class="article-type">Op-Ed</span>
+            <span class="article-year">2024</span>
+          </div>
+          <h3 class="article-title">Principled Aid in an Age of Compromise</h3>
+          <p class="article-publication">International Development Review</p>
+          <p class="article-excerpt">The three principles of humanitarian action were never neutral — they were always a wager about what we owe strangers and what institutions owe the public.</p>
+          <span class="article-read">Read →</span>
+        </a>
+
+        <a class="article-card reveal reveal-delay-2" href="#">
+          <div class="article-meta">
+            <span class="article-type">Research</span>
+            <span class="article-year">2023</span>
+          </div>
+          <h3 class="article-title">Youth Advocacy &amp; Political Systems</h3>
+          <p class="article-publication">Youth Policy Forum</p>
+          <p class="article-excerpt">How youth mobilisation intersects with institutional reform — building coalitions that move from rhetoric to real policy influence within international development spaces.</p>
+          <span class="article-read">Read →</span>
+        </a>
+
+        <a class="article-card reveal reveal-delay-3" href="#">
+          <div class="article-meta">
+            <span class="article-type">Analysis</span>
+            <span class="article-year">2023</span>
+          </div>
+          <h3 class="article-title">Anti-Corruption &amp; Private-Sector Integrity</h3>
+          <p class="article-publication">Governance Practitioners Network</p>
+          <p class="article-excerpt">Examining how integrity frameworks in the private sector align — or fail to align — with broader anti-corruption goals and public accountability mechanisms.</p>
+          <span class="article-read">Read →</span>
+        </a>
+
+        <a class="article-card reveal" href="#">
+          <div class="article-meta">
+            <span class="article-type">Essay</span>
+            <span class="article-year">2022</span>
+          </div>
+          <h3 class="article-title">Migration, Rights &amp; the Limits of Policy</h3>
+          <p class="article-publication">Human Rights &amp; Migration Journal</p>
+          <p class="article-excerpt">The moral calculus of migration policy — when legal frameworks fail to match the lived reality of people on the move.</p>
+          <span class="article-read">Read →</span>
+        </a>
+
+        <a class="article-card reveal reveal-delay-1" href="#">
+          <div class="article-meta">
+            <span class="article-type">Commentary</span>
+            <span class="article-year">2022</span>
+          </div>
+          <h3 class="article-title">How Governments Work — And How They Could Work Better</h3>
+          <p class="article-publication">Public Policy &amp; Society</p>
+          <p class="article-excerpt">A practitioner's reflection on institutional design, political systems and the persistent gap between good policy and good governance.</p>
+          <span class="article-read">Read →</span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ GALLERY ═══ -->
+  <section id="gallery">
+    <div class="container">
+      <div class="gallery-header reveal">
+        <p class="section-label">Gallery</p>
+        <h2 class="section-title">In the field &amp;<br/>in the room.</h2>
+        <div class="section-rule"></div>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item reveal">
+          <div class="gallery-placeholder g1"></div>
+          <div class="gallery-overlay">
+            <span class="gallery-caption">UN General Assembly, New York</span>
+          </div>
+        </div>
+        <div class="gallery-item reveal reveal-delay-1">
+          <div class="gallery-placeholder g2"></div>
+          <div class="gallery-overlay">
+            <span class="gallery-caption">Field Mission, Somalia</span>
+          </div>
+        </div>
+        <div class="gallery-item reveal reveal-delay-2">
+          <div class="gallery-placeholder g3"></div>
+          <div class="gallery-overlay">
+            <span class="gallery-caption">Geneva Humanitarian Summit</span>
+          </div>
+        </div>
+        <div class="gallery-item reveal reveal-delay-1">
+          <div class="gallery-placeholder g4"></div>
+          <div class="gallery-overlay">
+            <span class="gallery-caption">Jordan — Syria Response</span>
+          </div>
+        </div>
+        <div class="gallery-item reveal reveal-delay-2">
+          <div class="gallery-placeholder g5"></div>
+          <div class="gallery-overlay">
+            <span class="gallery-caption">Addis Ababa Briefing</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ BIO / BACKGROUND ═══ -->
+  <section id="bio">
+    <div class="container">
+      <div class="bio-grid">
+        <div class="bio-sticky reveal">
+          <p class="bio-side-label">Background</p>
+          <h2 class="bio-side-title">Practice &amp;<br/>Formation</h2>
+          <div class="bio-side-rule"></div>
+        </div>
+
+        <div class="bio-blocks">
+
+          <div class="bio-block reveal">
+            <p class="bio-block-label">Professional Practice</p>
+            <p class="bio-block-text">Her professional practice brings together policy engagement, advocacy and campaign development, programme coordination, stakeholder engagement, research translation and youth mobilisation.</p>
+            <p class="bio-block-subtext">She is particularly interested in the space between ideas and implementation: how complex policy questions are understood, communicated, debated and ultimately translated into meaningful public action.</p>
+          </div>
+
+          <div class="bio-block reveal reveal-delay-1">
+            <p class="bio-block-label">Areas of Focus</p>
+            <p class="bio-block-text">Governance &amp; anti-corruption · Public policy · Migration · Human rights · Youth advocacy · Private-sector integrity</p>
+            <p class="bio-block-subtext">With a growing interest in how governments, institutions and political systems work, and how public policy shapes the societies around us.</p>
+            <div class="bio-tags">
+              <span class="bio-tag">Governance</span>
+              <span class="bio-tag">Anti-Corruption</span>
+              <span class="bio-tag">Migration</span>
+              <span class="bio-tag">Human Rights</span>
+              <span class="bio-tag">Youth Advocacy</span>
+              <span class="bio-tag">Public Policy</span>
+              <span class="bio-tag">Private-Sector Integrity</span>
+              <span class="bio-tag">International Development</span>
+            </div>
+          </div>
+
+          <div class="bio-block reveal reveal-delay-2">
+            <p class="bio-block-label">Education</p>
+            <p class="bio-block-text">BSc in Strategic Studies &amp; International Relations — General Sir John Kotelawala Defence University, Sri Lanka</p>
+            <p class="bio-block-subtext">Academic foundation in international relations, public international law, international political economy, peace and conflict, diplomacy and foreign policy, and national security. Her interests continue to develop across governance, public policy, international affairs and development, guided by a curiosity about how public systems work and how they might work better.</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CONTACT ═══ -->
+  <section id="contact">
+    <div class="container">
+      <div class="reveal">
+        <p class="contact-eyebrow">Get in Touch</p>
+        <h2 class="contact-title">Let's start<br/>a conversation.</h2>
+        <p class="contact-sub">Available for advisory engagements, speaking invitations, research collaborations and programme partnerships across governance, public policy and international development.</p>
+        <br/>
+        <a href="mailto:charithma@example.com" class="contact-email">charithma@example.com</a>
+
+        <div class="contact-socials">
+          <a href="#" class="social-link">LinkedIn</a>
+          <a href="#" class="social-link">Twitter / X</a>
+          <a href="#" class="social-link">Academia.edu</a>
+          <a href="#" class="social-link">SSRN</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer>
+    <span class="footer-name">Charithma Subasinghe</span>
+    <span class="footer-copy">&copy; 2026 &nbsp;·&nbsp; All rights reserved</span>
+  </footer>
+
+  <!-- ═══ SCRIPTS ═══ -->
+  <script>
+    // ── Sticky nav scroll ──
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // ── Hamburger ──
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+    hamburger.addEventListener('click', () => {
+      mobileNav.classList.toggle('open');
+    });
+    document.querySelectorAll('.mob-link').forEach(link => {
+      link.addEventListener('click', () => mobileNav.classList.remove('open'));
+    });
+
+    // ── Scroll reveal ──
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    reveals.forEach(el => observer.observe(el));
+
+    // ── Active nav link highlight ──
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
+      });
+      navLinks.forEach(link => {
+        link.style.color = link.getAttribute('href') === '#' + current
+          ? 'var(--cream)'
+          : 'var(--cream-dim)';
+      });
+    });
+  </script>
+
+</body>
+</html>
