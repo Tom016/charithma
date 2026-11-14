@@ -8,6 +8,135 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Cormorant:ital,wght@0,300;0,400;0,500;1,300&family=Jost:wght@200;300;400&display=swap" rel="stylesheet" />
   <style>
+    /* ─── Preloader ─── */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: all;
+      background: #0a0608;
+    }
+
+    /* Two panels for the split-exit */
+    .pre-panel {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      background: #0a0608;
+      transition: transform 1.2s cubic-bezier(0.76, 0, 0.24, 1);
+    }
+
+    .pre-panel-top {
+      top: 0;
+      height: 50%;
+    }
+
+    .pre-panel-bottom {
+      bottom: 0;
+      height: 50%;
+    }
+
+    /* Centre stage */
+    .pre-content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      pointer-events: none;
+      padding: 0 24px;
+    }
+
+    /* Compass / globe emoji above bar */
+    .pre-icon {
+      font-size: 1.4rem;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 1.4s ease, transform 1.4s ease;
+      margin-bottom: 22px;
+      line-height: 1;
+    }
+
+    /* Loading bar track */
+    .pre-bar-track {
+      width: min(320px, 55vw);
+      height: 1px;
+      background: rgba(181,170,150,0.15);
+      margin-bottom: 48px;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 1s ease 0.4s;
+    }
+
+    /* Loading bar fill */
+    .pre-bar-fill {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, #8b1a1a, #c0392b);
+      width: 0%;
+      transition: width linear; /* driven by JS */
+    }
+
+    /* Name */
+    .pre-name-wrap {
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .pre-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.6rem, 7vw, 5.6rem);
+      font-weight: 400;
+      color: #e8dfc8;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      display: block;
+      opacity: 0;
+      transform: translateY(0);
+      transition: opacity 1.8s cubic-bezier(0.16, 1, 0.3, 1),
+                  letter-spacing 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Subtext */
+    .pre-sub-wrap {
+      overflow: hidden;
+      margin-bottom: 36px;
+    }
+
+    .pre-sub {
+      font-family: 'Jost', sans-serif;
+      font-size: clamp(0.52rem, 1.1vw, 0.65rem);
+      font-weight: 300;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: #b5aa96;
+      display: block;
+      opacity: 0;
+      transition: opacity 1.6s ease;
+    }
+
+    /* Done state — panels split apart */
+    #preloader.done .pre-panel-top {
+      transform: translateY(-100%);
+    }
+
+    #preloader.done .pre-panel-bottom {
+      transform: translateY(100%);
+    }
+
+    /* Hidden — fully removed */
+    #preloader.hidden {
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    body.loading {
+      overflow: hidden;
+    }
+
     /* ─── Reset & Base ─── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -909,7 +1038,25 @@
     }
   </style>
 </head>
-<body>
+<body class="loading">
+
+  <!-- ═══ PRELOADER ═══ -->
+  <div id="preloader">
+    <div class="pre-panel pre-panel-top"></div>
+    <div class="pre-panel pre-panel-bottom"></div>
+    <div class="pre-content">
+      <div class="pre-name-wrap">
+        <span class="pre-name" id="preName">Charithma Subasinghe</span>
+      </div>
+      <div class="pre-sub-wrap">
+        <span class="pre-sub" id="preSub">For What Comes Next, in Practice</span>
+      </div>
+      <span class="pre-icon" id="preIcon">🌍</span>
+      <div class="pre-bar-track" id="preBarTrack">
+        <div class="pre-bar-fill" id="preBarFill"></div>
+      </div>
+    </div>
+  </div>
 
   <!-- ═══ NAV ═══ -->
   <nav id="mainNav">
@@ -1294,6 +1441,67 @@
           : 'var(--cream-dim)';
       });
     });
+
+    // ── Preloader ──
+    (function () {
+      const preloader  = document.getElementById('preloader');
+      const preName    = document.getElementById('preName');
+      const preSub     = document.getElementById('preSub');
+      const preIcon    = document.getElementById('preIcon');
+      const preBarTrack = document.getElementById('preBarTrack');
+      const preBarFill = document.getElementById('preBarFill');
+
+      // Total loading duration (ms) — slow & gradual
+      const TOTAL = 4200;
+
+      // ── 1. Fade name in slowly (t=300ms)
+      setTimeout(() => {
+        preName.style.opacity = '1';
+        preName.style.letterSpacing = '0.03em';
+      }, 300);
+
+      // ── 2. Fade subtext in gently (t=900ms)
+      setTimeout(() => {
+        preSub.style.opacity = '1';
+      }, 900);
+
+      // ── 3. Show icon then bar (t=1400ms)
+      setTimeout(() => {
+        preIcon.style.opacity = '1';
+        preIcon.style.transform = 'translateY(0)';
+        preBarTrack.style.opacity = '1';
+      }, 1400);
+
+      // ── 4. Animate bar fill across TOTAL duration
+      //      Uses smooth CSS transition driven by a JS tick
+      let startTime = null;
+
+      function animateBar(ts) {
+        if (!startTime) startTime = ts;
+        const elapsed = ts - startTime;
+        // Ease-out curve: fast start, slow finish
+        const rawP = Math.min(elapsed / TOTAL, 1);
+        const eased = 1 - Math.pow(1 - rawP, 2.4); // ease-out power curve
+        const pct = eased * 100;
+        preBarFill.style.width = pct + '%';
+
+        if (rawP < 1) {
+          requestAnimationFrame(animateBar);
+        } else {
+          // ── 5. Hold briefly then split-exit (t = TOTAL + 400ms)
+          setTimeout(() => {
+            preloader.classList.add('done');
+            setTimeout(() => {
+              document.body.classList.remove('loading');
+              preloader.classList.add('hidden');
+            }, 1250);
+          }, 400);
+        }
+      }
+
+      // Start bar slightly after icon appears
+      setTimeout(() => requestAnimationFrame(animateBar), 1500);
+    })();
   </script>
 
 </body>
