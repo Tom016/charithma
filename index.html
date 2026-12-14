@@ -1270,7 +1270,7 @@
         </div>
       </div>
 
-      <p class="loader-pct" id="loaderPct">Loading · 0%</p>
+      <p class="loader-pct" id="loaderPct">Loading</p>
     </div>
   </div>
 
@@ -1656,7 +1656,6 @@
           `translate(${pt.x * scaleX}px, ${pt.y * scaleY - w * PEN_RATIO}px)`;
         ink.style.strokeDashoffset = len * (1 - p);
         ink2.style.strokeDashoffset = len2 * (1 - Math.max(0, p - 0.015));
-        pct.textContent = 'Loading · ' + Math.round(p * 100) + '%';
       }
       place(0);
 
@@ -1766,7 +1765,7 @@
       })();
 
       function finish() {
-        pct.textContent = 'Loading · 100%';
+
         loader.classList.add('lifted');                       // pen lifts away
         if (reduce) {
           loader.classList.add('pouring', 'stamped');
