@@ -8,135 +8,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Cormorant:ital,wght@0,300;0,400;0,500;1,300&family=Jost:wght@200;300;400&display=swap" rel="stylesheet" />
   <style>
-    /* ─── Preloader ─── */
-    #preloader {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      pointer-events: all;
-      background: #0a0608;
-    }
-
-    /* Two panels for the split-exit */
-    .pre-panel {
-      position: absolute;
-      left: 0;
-      width: 100%;
-      background: #0a0608;
-      transition: transform 1.2s cubic-bezier(0.76, 0, 0.24, 1);
-    }
-
-    .pre-panel-top {
-      top: 0;
-      height: 50%;
-    }
-
-    .pre-panel-bottom {
-      bottom: 0;
-      height: 50%;
-    }
-
-    /* Centre stage */
-    .pre-content {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      z-index: 2;
-      pointer-events: none;
-      padding: 0 24px;
-    }
-
-    /* Compass / globe emoji above bar */
-    .pre-icon {
-      font-size: 1.4rem;
-      opacity: 0;
-      transform: translateY(10px);
-      transition: opacity 1.4s ease, transform 1.4s ease;
-      margin-bottom: 22px;
-      line-height: 1;
-    }
-
-    /* Loading bar track */
-    .pre-bar-track {
-      width: min(320px, 55vw);
-      height: 1px;
-      background: rgba(181,170,150,0.15);
-      margin-bottom: 48px;
-      position: relative;
-      overflow: hidden;
-      opacity: 0;
-      transition: opacity 1s ease 0.4s;
-    }
-
-    /* Loading bar fill */
-    .pre-bar-fill {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, #8b1a1a, #c0392b);
-      width: 0%;
-      transition: width linear; /* driven by JS */
-    }
-
-    /* Name */
-    .pre-name-wrap {
-      overflow: hidden;
-      margin-bottom: 18px;
-    }
-
-    .pre-name {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(2.6rem, 7vw, 5.6rem);
-      font-weight: 400;
-      color: #e8dfc8;
-      letter-spacing: 0.03em;
-      white-space: nowrap;
-      display: block;
-      opacity: 0;
-      transform: translateY(0);
-      transition: opacity 1.8s cubic-bezier(0.16, 1, 0.3, 1),
-                  letter-spacing 1.8s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    /* Subtext */
-    .pre-sub-wrap {
-      overflow: hidden;
-      margin-bottom: 36px;
-    }
-
-    .pre-sub {
-      font-family: 'Jost', sans-serif;
-      font-size: clamp(0.52rem, 1.1vw, 0.65rem);
-      font-weight: 300;
-      letter-spacing: 0.32em;
-      text-transform: uppercase;
-      color: #b5aa96;
-      display: block;
-      opacity: 0;
-      transition: opacity 1.6s ease;
-    }
-
-    /* Done state — panels split apart */
-    #preloader.done .pre-panel-top {
-      transform: translateY(-100%);
-    }
-
-    #preloader.done .pre-panel-bottom {
-      transform: translateY(100%);
-    }
-
-    /* Hidden — fully removed */
-    #preloader.hidden {
-      pointer-events: none;
-      visibility: hidden;
-    }
-
-    body.loading {
-      overflow: hidden;
-    }
-
     /* ─── Reset & Base ─── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -1036,25 +907,332 @@
       .bio-grid { grid-template-columns: 1fr; gap: 48px; }
       .bio-sticky { position: static; }
     }
+
+    /* ═══════════ LOADING SCREEN ═══════════ */
+    body.is-loading { overflow: hidden; }
+    /* hold the hero's entrance animations until the loader leaves */
+    body.is-loading #home *, body.is-loading #home { animation-play-state: paused !important; }
+
+    #loader {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(ellipse 55% 45% at 50% 55%, rgba(110,12,12,0.45) 0%, transparent 70%),
+        radial-gradient(ellipse 35% 30% at 72% 30%, rgba(80,8,8,0.25) 0%, transparent 60%),
+        var(--bg);
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+    }
+    #loader.done { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .loader-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 24px;
+    }
+    #loader.stamped .loader-inner { animation: loaderShake 0.3s ease-out; }
+
+    .loader-label {
+      font-family: var(--sans);
+      font-size: 0.6rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+      margin-bottom: 18px;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.1s ease forwards;
+    }
+
+    .loader-title {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 7vw, 4.2rem);
+      font-weight: 400;
+      line-height: 1.05;
+      color: var(--cream);
+      letter-spacing: -0.01em;
+      margin-bottom: clamp(96px, 15vh, 128px);
+      opacity: 0;
+      animation: fadeUp 1s 0.25s ease forwards;
+    }
+
+    .loader-track {
+      position: relative;
+      width: min(460px, 72vw);
+      height: 40px;
+    }
+
+    .loader-track svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .ink-guide { stroke: rgba(232,223,200,0.08); stroke-width: 1; fill: none; }
+    .ink-line {
+      fill: none;
+      stroke: var(--cream);
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      filter: drop-shadow(0 0 3px rgba(201,164,92,0.35));
+    }
+    .ink-line-2 { stroke-width: 0.8; opacity: 0.45; filter: none; }
+
+    /* Pen: positioned by JS so the nib tip follows the end of the ink */
+    .pen-pos {
+      position: absolute;
+      left: 0; top: 0;
+      width: clamp(72px, 18vw, 112px);
+      pointer-events: none;
+      z-index: 3;
+      will-change: transform;
+    }
+    .pen-pos img {
+      display: block;
+      width: 100%;
+      height: auto;
+      transform-origin: 0% 100%;
+      filter: drop-shadow(6px 10px 10px rgba(0,0,0,0.55));
+      opacity: 0;
+      animation: penIn 0.6s 0.3s ease forwards, penScribble 0.22s 0.9s ease-in-out infinite alternate;
+    }
+    #loader.lifted .pen-pos img { animation: penLift 0.55s ease-in forwards; }
+
+    .loader-pct {
+      margin-top: 26px;
+      font-family: var(--sans);
+      font-size: 0.6rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+      font-variant-numeric: tabular-nums;
+      opacity: 0;
+      animation: fadeIn 0.8s 0.5s ease forwards;
+      transition: opacity 0.4s ease, color 0.4s ease;
+    }
+    #loader.stamped .loader-pct { opacity: 0 !important; }
+
+    /* ─ Wax seal: molten pool → stamp comes down → impression → wax cools ─ */
+    .seal-wrap {
+      position: absolute;
+      left: 50%; top: 50%;
+      width: clamp(110px, 30vw, 150px);
+      aspect-ratio: 474 / 500;
+      transform: translate(-50%, -50%);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    /* warm light thrown by the hot wax onto the paper */
+    .wax-glow {
+      position: absolute;
+      inset: -45%;
+      border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(214,74,42,0.32), rgba(160,40,24,0.12) 55%, transparent 75%);
+      opacity: 0;
+      z-index: 0;
+    }
+    #loader.pouring .wax-glow { animation: waxGlow 4.4s ease-out forwards; }
+
+    /* liquid wax (pool, squeeze-out, drips, beads) – drawn by JS, lit by an SVG filter */
+    .seal-wrap .wax-svg {
+      position: absolute;
+      inset: auto;
+      left: -42.19%; top: -30%;
+      width: 184.39%; height: 180%;
+      overflow: visible;
+      z-index: 1;
+    }
+
+    /* glossy reflection on the molten pool before the stamp covers it */
+    .pool-gloss {
+      position: absolute;
+      left: 50%; top: 50%;
+      width: 78%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      transform: translate(-50%, -50%) scale(0.3);
+      background:
+        radial-gradient(ellipse 34% 22% at 36% 30%, rgba(255,214,196,0.55) 0%, rgba(255,190,170,0.18) 45%, transparent 100%),
+        radial-gradient(ellipse 18% 10% at 64% 70%, rgba(255,200,180,0.16) 0%, transparent 100%);
+      opacity: 0;
+      z-index: 1;
+    }
+    #loader.pouring .pool-gloss { animation: poolGloss 0.9s cubic-bezier(.2,.7,.3,1) forwards; }
+    #loader.stamped .pool-gloss { animation: none; opacity: 0; }
+
+    /* the stamp's shadow as it comes down onto the wax */
+    .stamp-shadow {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(0,0,0,0.8), rgba(0,0,0,0.5) 62%, transparent 100%);
+      opacity: 0;
+      z-index: 2;
+    }
+    #loader.pressing .stamp-shadow { animation: stampShadow 0.48s cubic-bezier(.5,0,.9,.6) forwards; }
+    #loader.stamped  .stamp-shadow { animation: stampShadowOff 0.3s ease-out forwards; }
+
+    .seal-press {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      transform: rotate(-3deg);
+    }
+    .seal-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+    }
+    #loader.stamped .seal-img { animation: sealSet 2.6s cubic-bezier(.2,.7,.2,1) forwards; }
+
+    /* a band of light sliding across the fresh, still-glossy wax */
+    .seal-sheen {
+      position: absolute;
+      inset: 0;
+      -webkit-mask: url(assets/seal.png) center / 100% 100% no-repeat;
+              mask: url(assets/seal.png) center / 100% 100% no-repeat;
+      background: linear-gradient(112deg, transparent 38%, rgba(255,226,206,0.5) 49%, rgba(255,240,228,0.2) 53%, transparent 62%);
+      background-size: 260% 100%;
+      background-position: 130% 0;
+      mix-blend-mode: screen;
+      opacity: 0;
+    }
+    #loader.stamped .seal-sheen { animation: sealSheen 1.5s 0.3s ease-in-out forwards; }
+
+    @keyframes penIn {
+      from { opacity: 0; transform: translate(14px, -18px) rotate(4deg); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes penScribble {
+      0%   { transform: rotate(-1.2deg) translateY(0); }
+      100% { transform: rotate(1.4deg) translateY(-1.5px); }
+    }
+    @keyframes penLift {
+      0%   { opacity: 1; transform: none; }
+      30%  { opacity: 1; transform: translate(-4px, -10px) rotate(-6deg); }
+      100% { opacity: 0; transform: translate(90px, -140px) rotate(16deg); }
+    }
+    @keyframes waxGlow {
+      0%   { opacity: 0; }
+      15%  { opacity: 1; }
+      40%  { opacity: 1; }
+      100% { opacity: 0.25; }
+    }
+    @keyframes poolGloss {
+      0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+      60%  { opacity: 1; }
+      100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    }
+    @keyframes stampShadow {
+      0%   { opacity: 0;    transform: translate(26px, 34px) scale(1.7); filter: blur(16px); }
+      100% { opacity: 0.95; transform: translate(3px, 4px) scale(1.02); filter: blur(3px); }
+    }
+    @keyframes stampShadowOff {
+      from { opacity: 0.95; transform: translate(3px, 4px) scale(1.02); filter: blur(3px); }
+      to   { opacity: 0;    transform: translate(0, 2px) scale(1);     filter: blur(2px); }
+    }
+    /* the impression appears pressed, glowing hot, then cools to its real colour */
+    @keyframes sealSet {
+      0%   { opacity: 0; transform: scale(1.045); filter: blur(2.5px) brightness(1.5) saturate(1.35) drop-shadow(0 1px 1px rgba(0,0,0,0.8)); }
+      8%   { opacity: 1; }
+      16%  { transform: scale(0.982); filter: blur(0.8px) brightness(1.38) saturate(1.3) drop-shadow(0 1px 2px rgba(0,0,0,0.75)); }
+      30%  { transform: scale(1.004); filter: blur(0) brightness(1.24) saturate(1.22) drop-shadow(0 3px 5px rgba(0,0,0,0.65)); }
+      100% { opacity: 1; transform: scale(1); filter: blur(0) brightness(1) saturate(1) drop-shadow(0 6px 9px rgba(0,0,0,0.6)); }
+    }
+    @keyframes sealSheen {
+      0%   { opacity: 0; background-position: 130% 0; }
+      20%  { opacity: 1; }
+      80%  { opacity: 0.8; }
+      100% { opacity: 0; background-position: -30% 0; }
+    }
+    @keyframes loaderShake {
+      0%, 100% { transform: translate(0,0); }
+      25% { transform: translate(0, 2px); }
+      50% { transform: translate(-1px, -1px); }
+      75% { transform: translate(0.5px, 0.5px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pen-pos img { animation: penIn 0.3s ease forwards; }
+      #loader.stamped .loader-inner { animation: none; }
+      #loader.stamped .seal-img { animation: none; opacity: 1; filter: drop-shadow(0 6px 9px rgba(0,0,0,0.6)); }
+      #loader.pressing .stamp-shadow, #loader.stamped .stamp-shadow, #loader.stamped .seal-sheen { animation: none; opacity: 0; }
+      #loader.pouring .wax-glow { animation: none; opacity: 0.25; }
+      #loader.pouring .pool-gloss { animation: none; }
+    }
   </style>
 </head>
-<body class="loading">
+<body class="is-loading">
 
-  <!-- ═══ PRELOADER ═══ -->
-  <div id="preloader">
-    <div class="pre-panel pre-panel-top"></div>
-    <div class="pre-panel pre-panel-bottom"></div>
-    <div class="pre-content">
-      <div class="pre-name-wrap">
-        <span class="pre-name" id="preName">Charithma Subasinghe</span>
+  <!-- ═══ LOADING SCREEN ═══ -->
+  <div id="loader" role="status" aria-live="polite" aria-label="Loading">
+    <div class="loader-inner">
+      <p class="loader-label">Personal Portfolio</p>
+      <h2 class="loader-title">Charithma Subasinghe</h2>
+
+      <div class="loader-track" id="loaderTrack">
+        <svg viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true">
+          <path class="ink-guide" d="M0 20 H600" />
+          <path class="ink-line" id="inkPath"
+                d="M0 21 C 60 18.5, 120 22.5, 180 20.5 S 300 18, 360 20.5 S 480 23, 540 20 S 590 19, 600 20" />
+          <path class="ink-line ink-line-2" id="inkPath2"
+                d="M2 22 C 62 20, 122 23.5, 182 21.8 S 302 19.5, 362 21.6 S 482 24, 542 21.4 S 591 20.5, 600 21.2" />
+        </svg>
+
+        <div class="pen-pos" id="loaderPen">
+          <img src="assets/pen.png" alt="" />
+        </div>
+
+        <div class="seal-wrap" aria-hidden="true">
+          <span class="wax-glow"></span>
+          <svg class="wax-svg" viewBox="-200 -150 874 900">
+            <defs>
+              <!-- "goo" merges the circles and strokes into one liquid shape,
+                   then diffuse + specular lighting give it rounded, glossy wax -->
+              <filter id="waxGoo" filterUnits="userSpaceOnUse" x="-200" y="-150" width="874" height="900"
+                      color-interpolation-filters="sRGB">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur" />
+                <feColorMatrix in="blur" type="matrix"
+                               values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 26 -11" result="goo" />
+                <!-- height map: a tight blur rounds the edges, a wide one domes the pool -->
+                <feGaussianBlur in="goo" stdDeviation="5" result="hEdge" />
+                <feGaussianBlur in="goo" stdDeviation="70" result="hDome" />
+                <feComposite in="hEdge" in2="hDome" operator="arithmetic" k1="0" k2="0.3" k3="1" k4="0" result="height" />
+                <feDiffuseLighting in="height" surfaceScale="18" diffuseConstant="1.3"
+                                   lighting-color="#ffffff" result="diffuse">
+                  <feDistantLight azimuth="235" elevation="50" />
+                </feDiffuseLighting>
+                <feComposite in="goo" in2="diffuse" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="shaded" />
+                <feSpecularLighting in="height" surfaceScale="18" specularConstant="1" specularExponent="38"
+                                    lighting-color="#ffe4d6" result="spec">
+                  <feDistantLight azimuth="235" elevation="55" />
+                </feSpecularLighting>
+                <feComposite in="spec" in2="goo" operator="in" result="specIn" />
+                <feComposite in="shaded" in2="specIn" operator="arithmetic" k1="0" k2="1" k3="0.65" k4="0" result="lit" />
+                <feComposite in="lit" in2="goo" operator="in" />
+              </filter>
+            </defs>
+            <g id="waxLayer" filter="url(#waxGoo)" fill="#c44830" stroke="#c44830" stroke-linecap="round"></g>
+          </svg>
+          <span class="pool-gloss"></span>
+          <span class="stamp-shadow"></span>
+          <div class="seal-press">
+            <img class="seal-img" src="assets/seal.png" alt="" />
+            <span class="seal-sheen"></span>
+          </div>
+        </div>
       </div>
-      <div class="pre-sub-wrap">
-        <span class="pre-sub" id="preSub">For What Comes Next, in Practice</span>
-      </div>
-      <span class="pre-icon" id="preIcon">🌍</span>
-      <div class="pre-bar-track" id="preBarTrack">
-        <div class="pre-bar-fill" id="preBarFill"></div>
-      </div>
+
+      <p class="loader-pct" id="loaderPct">Loading · 0%</p>
     </div>
   </div>
 
@@ -1397,6 +1575,177 @@
 
   <!-- ═══ SCRIPTS ═══ -->
   <script>
+    // ── Loading screen: pen draws the line, then the wax seal is pressed ──
+    (function () {
+      const loader = document.getElementById('loader');
+      if (!loader) return;
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      window.scrollTo(0, 0);
+
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const DRAW_MS = reduce ? 1200 : 5000;   // the line takes ~5s to draw
+      const START_DELAY = 500;                // let the title settle first
+
+      const track = document.getElementById('loaderTrack');
+      const ink = document.getElementById('inkPath');
+      const ink2 = document.getElementById('inkPath2');
+      const penPos = document.getElementById('loaderPen');
+      const pct = document.getElementById('loaderPct');
+      const PEN_RATIO = 517 / 524;            // pen.png height / width; nib tip is its bottom-left corner
+
+      const len = ink.getTotalLength();
+      const len2 = ink2.getTotalLength();
+      [[ink, len], [ink2, len2]].forEach(([p, l]) => {
+        p.style.strokeDasharray = l;
+        p.style.strokeDashoffset = l;
+      });
+
+      // Ink flows unevenly, like a real hand: an ease with small hesitations, never going backwards.
+      let last = 0;
+      function progressAt(t) {
+        const base = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        const hesitation = Math.sin(t * Math.PI * 7) * 0.018 * Math.sin(t * Math.PI);
+        last = Math.max(last, Math.min(1, base + hesitation));
+        return t >= 1 ? 1 : last;
+      }
+
+      function place(p) {
+        const scaleX = track.clientWidth / 600;
+        const scaleY = track.clientHeight / 40;
+        const pt = ink.getPointAtLength(p * len);
+        const w = penPos.offsetWidth;
+        penPos.style.transform =
+          `translate(${pt.x * scaleX}px, ${pt.y * scaleY - w * PEN_RATIO}px)`;
+        ink.style.strokeDashoffset = len * (1 - p);
+        ink2.style.strokeDashoffset = len2 * (1 - Math.max(0, p - 0.015));
+        pct.textContent = 'Loading · ' + Math.round(p * 100) + '%';
+      }
+      place(0);
+
+      let start = null;
+      function frame(now) {
+        if (start === null) start = now;
+        const t = Math.min(1, (now - start) / DRAW_MS);
+        place(progressAt(t));
+        if (t < 1) requestAnimationFrame(frame);
+        else finish();
+      }
+      setTimeout(() => requestAnimationFrame(frame), START_DELAY);
+
+      // ── Liquid wax: circles and strokes merged + lit by the #waxGoo filter ──
+      const wax = (function () {
+        const NS = 'http://www.w3.org/2000/svg';
+        const layer = document.getElementById('waxLayer');
+        const add = (tag, attrs) => {
+          const el = document.createElementNS(NS, tag);
+          for (const k in attrs) el.setAttribute(k, attrs[k]);
+          layer.appendChild(el);
+          return el;
+        };
+        const clamp = (v) => Math.max(0, Math.min(1, v));
+        const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+        const easeOutBack = (t) => 1 + 2.2 * Math.pow(t - 1, 3) + 1.2 * Math.pow(t - 1, 2);
+        const C = { x: 237, y: 250 };                         // seal centre, in seal.png pixels
+
+        // the molten pool: overlapping blobs that spread at different times, so its edge is irregular
+        const pool = [[0,0,150,0],[-70,-35,100,80],[65,-50,95,140],[80,45,100,60],
+                      [-55,60,105,180],[5,-85,85,220],[-90,15,80,260],[15,85,90,120]]
+          .map(([dx, dy, r, d]) => ({ el: add('circle', { cx: C.x + dx, cy: C.y + dy, r: 0 }), r, d }));
+        // wax squeezed out past the rim when the stamp presses
+        const lobes = [[150,438,30],[240,458,34],[292,474,30],[345,432,26],[100,388,24],[420,380,20],[30,250,18]]
+          .map(([x, y, r]) => ({ el: add('circle', { cx: x, cy: y, r: 0 }), r }));
+        // droplets that pinch off the squeezed wax
+        const beads = [[455,262,506,250,11,0],[440,342,480,374,8,70],[30,190,-14,176,9,30],
+                       [95,440,56,494,13,10],[330,470,354,530,7,110]]
+          .map(([x0, y0, x1, y1, r, d]) => ({ el: add('circle', { cx: x0, cy: y0, r: 0 }), x0, y0, x1, y1, r, d }));
+        // drips: slow to start, run, then stop as the wax cools; the bead swells and the neck thins
+        const drips = [
+          { x: 150, y: 440, L: 120, w: 18, d: 180, tau: 760 },
+          { x: 240, y: 460, L: 175, w: 22, d: 60,  tau: 950 },
+          { x: 292, y: 476, L: 95,  w: 17, d: 330, tau: 680 },
+          { x: 345, y: 434, L: 70,  w: 16, d: 520, tau: 600 },
+          { x: 100, y: 392, L: 55,  w: 16, d: 680, tau: 560 },
+        ].map((o) => Object.assign(o, {
+          line: add('line', { x1: o.x, y1: o.y, x2: o.x, y2: o.y, 'stroke-width': 0 }),
+          bead: add('circle', { cx: o.x, cy: o.y, r: 0, stroke: 'none' }),
+        }));
+
+        const HOT = [170, 36, 24], COOL = [132, 40, 30];      // molten → set wax colour
+        let pourAt = null, pressAt = null, running = false;
+
+        function draw(now) {
+          const tp = now - pourAt;
+          const tq = pressAt === null ? -1 : now - pressAt;
+          const squeeze = tq < 0 ? 1 : 1 + 0.12 * easeOut(clamp(tq / 220));
+          pool.forEach((b) => b.el.setAttribute('r', (b.r * easeOut(clamp((tp - b.d) / 620)) * squeeze).toFixed(1)));
+
+          if (tq >= 0) {
+            lobes.forEach((l) => l.el.setAttribute('r', (l.r * easeOutBack(clamp(tq / 300))).toFixed(1)));
+            beads.forEach((b) => {
+              const p = easeOut(clamp((tq - b.d) / 420));
+              b.el.setAttribute('cx', (b.x0 + (b.x1 - b.x0) * p).toFixed(1));
+              b.el.setAttribute('cy', (b.y0 + (b.y1 - b.y0) * p).toFixed(1));
+              b.el.setAttribute('r', (b.r * Math.min(1, p * 1.8)).toFixed(1));
+            });
+            drips.forEach((o) => {
+              const t = tq - o.d;
+              if (t <= 0) return;
+              const f = 1 - Math.exp(-Math.pow(t / o.tau, 1.6));
+              const len = o.L * f;
+              o.line.setAttribute('y2', (o.y + len).toFixed(1));
+              o.line.setAttribute('stroke-width', (o.w * (1 - 0.25 * f)).toFixed(1));
+              o.bead.setAttribute('cy', (o.y + len + o.w * 0.2).toFixed(1));
+              o.bead.setAttribute('r', (o.w * (0.55 + 0.22 * f)).toFixed(1));
+            });
+          }
+
+          const c = easeOut(clamp(tq / 2600));
+          const rgb = HOT.map((h, i) => Math.round(h + (COOL[i] - h) * c));
+          const col = `rgb(${rgb.join(',')})`;
+          layer.setAttribute('fill', col);
+          layer.setAttribute('stroke', col);
+        }
+
+        function loop(now) {
+          draw(now);
+          if (pressAt === null || now - pressAt < 3400) requestAnimationFrame(loop);
+          else running = false;
+        }
+
+        return {
+          pour() {
+            pourAt = performance.now();
+            if (!running) { running = true; requestAnimationFrame(loop); }
+          },
+          press() { pressAt = performance.now(); },
+          settle() { pourAt = -1e6; pressAt = -1e6; draw(0); },   // final state, no motion
+        };
+      })();
+
+      function finish() {
+        pct.textContent = 'Loading · 100%';
+        loader.classList.add('lifted');                       // pen lifts away
+        if (reduce) {
+          loader.classList.add('pouring', 'stamped');
+          wax.settle();
+          setTimeout(reveal, 1200);
+          return;
+        }
+        setTimeout(() => { loader.classList.add('pouring'); wax.pour(); }, 320);     // molten wax spreads
+        setTimeout(() => loader.classList.add('pressing'), 760);                     // stamp's shadow comes down
+        setTimeout(() => { loader.classList.add('stamped'); wax.press(); }, 1220);   // pressed: impression, squeeze-out, drips
+        setTimeout(reveal, 4200);
+      }
+
+      function reveal() {
+        loader.classList.add('done');
+        document.body.classList.remove('is-loading');         // hero animations start now
+        setTimeout(() => loader.remove(), 1000);
+      }
+
+      window.addEventListener('resize', () => place(last));
+    })();
+
     // ── Sticky nav scroll ──
     const nav = document.getElementById('mainNav');
     window.addEventListener('scroll', () => {
@@ -1441,67 +1790,6 @@
           : 'var(--cream-dim)';
       });
     });
-
-    // ── Preloader ──
-    (function () {
-      const preloader  = document.getElementById('preloader');
-      const preName    = document.getElementById('preName');
-      const preSub     = document.getElementById('preSub');
-      const preIcon    = document.getElementById('preIcon');
-      const preBarTrack = document.getElementById('preBarTrack');
-      const preBarFill = document.getElementById('preBarFill');
-
-      // Total loading duration (ms) — slow & gradual
-      const TOTAL = 4200;
-
-      // ── 1. Fade name in slowly (t=300ms)
-      setTimeout(() => {
-        preName.style.opacity = '1';
-        preName.style.letterSpacing = '0.03em';
-      }, 300);
-
-      // ── 2. Fade subtext in gently (t=900ms)
-      setTimeout(() => {
-        preSub.style.opacity = '1';
-      }, 900);
-
-      // ── 3. Show icon then bar (t=1400ms)
-      setTimeout(() => {
-        preIcon.style.opacity = '1';
-        preIcon.style.transform = 'translateY(0)';
-        preBarTrack.style.opacity = '1';
-      }, 1400);
-
-      // ── 4. Animate bar fill across TOTAL duration
-      //      Uses smooth CSS transition driven by a JS tick
-      let startTime = null;
-
-      function animateBar(ts) {
-        if (!startTime) startTime = ts;
-        const elapsed = ts - startTime;
-        // Ease-out curve: fast start, slow finish
-        const rawP = Math.min(elapsed / TOTAL, 1);
-        const eased = 1 - Math.pow(1 - rawP, 2.4); // ease-out power curve
-        const pct = eased * 100;
-        preBarFill.style.width = pct + '%';
-
-        if (rawP < 1) {
-          requestAnimationFrame(animateBar);
-        } else {
-          // ── 5. Hold briefly then split-exit (t = TOTAL + 400ms)
-          setTimeout(() => {
-            preloader.classList.add('done');
-            setTimeout(() => {
-              document.body.classList.remove('loading');
-              preloader.classList.add('hidden');
-            }, 1250);
-          }, 400);
-        }
-      }
-
-      // Start bar slightly after icon appears
-      setTimeout(() => requestAnimationFrame(animateBar), 1500);
-    })();
   </script>
 
 </body>
