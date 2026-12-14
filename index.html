@@ -924,9 +924,8 @@
         radial-gradient(ellipse 55% 45% at 50% 55%, rgba(110,12,12,0.45) 0%, transparent 70%),
         radial-gradient(ellipse 35% 30% at 72% 30%, rgba(80,8,8,0.25) 0%, transparent 60%),
         var(--bg);
-      transition: opacity 0.9s ease, visibility 0.9s ease;
     }
-    #loader.done { opacity: 0; visibility: hidden; pointer-events: none; }
+    #loader.done { pointer-events: none; }
 
     .loader-inner {
       display: flex;
@@ -1203,21 +1202,30 @@
                 <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur" />
                 <feColorMatrix in="blur" type="matrix"
                                values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 26 -11" result="goo" />
-                <!-- height map: a tight blur rounds the edges, a wide one domes the pool -->
-                <feGaussianBlur in="goo" stdDeviation="5" result="hEdge" />
+                <!-- height map: a tight blur rounds the edges, a wide one domes the pool.
+                     Only blur / merge / in / blend steps (no "arithmetic"), and each lighting
+                     result is clipped to the wax at once, so no browser can show it as a box. -->
+                <feGaussianBlur in="goo" stdDeviation="5" result="hEdge0" />
+                <feComponentTransfer in="hEdge0" result="hEdge">
+                  <feFuncA type="linear" slope="0.3" />
+                </feComponentTransfer>
                 <feGaussianBlur in="goo" stdDeviation="70" result="hDome" />
-                <feComposite in="hEdge" in2="hDome" operator="arithmetic" k1="0" k2="0.3" k3="1" k4="0" result="height" />
+                <feMerge result="height">
+                  <feMergeNode in="hDome" />
+                  <feMergeNode in="hEdge" />
+                </feMerge>
                 <feDiffuseLighting in="height" surfaceScale="18" diffuseConstant="1.3"
                                    lighting-color="#ffffff" result="diffuse">
                   <feDistantLight azimuth="235" elevation="50" />
                 </feDiffuseLighting>
-                <feComposite in="goo" in2="diffuse" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="shaded" />
-                <feSpecularLighting in="height" surfaceScale="18" specularConstant="1" specularExponent="38"
+                <feComposite in="diffuse" in2="goo" operator="in" result="diffuseIn" />
+                <feBlend in="goo" in2="diffuseIn" mode="multiply" result="shaded" />
+                <feSpecularLighting in="height" surfaceScale="18" specularConstant="0.7" specularExponent="38"
                                     lighting-color="#ffe4d6" result="spec">
                   <feDistantLight azimuth="235" elevation="55" />
                 </feSpecularLighting>
                 <feComposite in="spec" in2="goo" operator="in" result="specIn" />
-                <feComposite in="shaded" in2="specIn" operator="arithmetic" k1="0" k2="1" k3="0.65" k4="0" result="lit" />
+                <feBlend in="shaded" in2="specIn" mode="screen" result="lit" />
                 <feComposite in="lit" in2="goo" operator="in" />
               </filter>
             </defs>
@@ -1739,8 +1747,21 @@
 
       function reveal() {
         loader.classList.add('done');
+        // the finished overlay effects are switched off before the fade
+        loader.querySelectorAll('.seal-sheen, .stamp-shadow, .pool-gloss')
+          .forEach((el) => { el.style.display = 'none'; });
         document.body.classList.remove('is-loading');         // hero animations start now
-        setTimeout(() => loader.remove(), 1000);
+        // Fade from script rather than a CSS transition: Safari then keeps painting the
+        // wax filter the normal way instead of switching to a compositing path that
+        // can flash a white box where the seal is.
+        const t0 = performance.now(), D = reduce ? 400 : 900;
+        (function fade(now) {
+          const k = Math.min(1, (now - t0) / D);
+          loader.style.opacity = String(1 - k * k * (3 - 2 * k));
+          if (k < 1) requestAnimationFrame(fade);
+          else loader.remove();
+        })(t0);
+        setTimeout(() => loader.remove(), D + 300);           // in case frames are paused (background tab)
       }
 
       window.addEventListener('resize', () => place(last));
