@@ -498,9 +498,19 @@
 
     .writing-header { margin-bottom: 60px; }
 
+    .writing-intro {
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      font-weight: 300;
+      line-height: 1.9;
+      color: var(--cream-dim);
+      max-width: 68ch;
+      margin-top: 32px;
+    }
+
     .articles-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       gap: 2px;
     }
 
@@ -511,7 +521,6 @@
       display: flex;
       flex-direction: column;
       transition: background 0.3s, border-color 0.3s;
-      cursor: pointer;
       text-decoration: none;
       color: inherit;
       position: relative;
@@ -1475,77 +1484,42 @@
     <div class="container">
       <div class="writing-header reveal">
         <p class="section-label">Writing &amp; Media</p>
-        <h2 class="section-title">Selected writing,<br/>research &amp; conversations.</h2>
+        <h2 class="section-title">Selected writing,<br/>research &amp; perspectives.</h2>
         <div class="section-rule"></div>
+        <p class="writing-intro">A collection of my written work, research and contributions to public conversations across governance, international affairs, development and social policy. These pieces reflect the issues I engage with, the questions I explore and the perspectives I bring to discussions on policy, institutions and society.</p>
       </div>
 
       <div class="articles-grid">
 
-        <a class="article-card reveal" href="#">
+        <article class="article-card reveal">
           <div class="article-meta">
-            <span class="article-type">Policy</span>
-            <span class="article-year">2024</span>
+            <span class="article-type">Research &amp; Publication</span>
+            <span class="article-year">2026</span>
           </div>
-          <h3 class="article-title">Between Ideas and Implementation</h3>
-          <p class="article-publication">Governance &amp; Public Policy</p>
-          <p class="article-excerpt">On the gap between policy design and public action — how complex questions are understood, debated and ultimately translated into meaningful change.</p>
-          <span class="article-read">Read →</span>
-        </a>
+          <h3 class="article-title">Green Colonialism: The Concept, The Practice, and The Narrative</h3>
+          <p class="article-publication">YTN · Co-authored research and framework contribution</p>
+          <p class="article-excerpt">An exploration of green colonialism through research, case studies and a framework for challenging dominant narratives around development and environmental action.</p>
+        </article>
 
-        <a class="article-card reveal reveal-delay-1" href="#">
+        <article class="article-card reveal reveal-delay-1">
           <div class="article-meta">
-            <span class="article-type">Op-Ed</span>
-            <span class="article-year">2024</span>
-          </div>
-          <h3 class="article-title">Principled Aid in an Age of Compromise</h3>
-          <p class="article-publication">International Development Review</p>
-          <p class="article-excerpt">The three principles of humanitarian action were never neutral — they were always a wager about what we owe strangers and what institutions owe the public.</p>
-          <span class="article-read">Read →</span>
-        </a>
-
-        <a class="article-card reveal reveal-delay-2" href="#">
-          <div class="article-meta">
-            <span class="article-type">Research</span>
+            <span class="article-type">Technical Paper</span>
             <span class="article-year">2023</span>
           </div>
-          <h3 class="article-title">Youth Advocacy &amp; Political Systems</h3>
-          <p class="article-publication">Youth Policy Forum</p>
-          <p class="article-excerpt">How youth mobilisation intersects with institutional reform — building coalitions that move from rhetoric to real policy influence within international development spaces.</p>
-          <span class="article-read">Read →</span>
-        </a>
+          <h3 class="article-title">Enhancing Corporate Sustainability through Transparent Reporting and Accountability</h3>
+          <p class="article-publication">ICARE Magazine · University of Kelaniya</p>
+          <p class="article-excerpt">A paper examining the role of transparency and accountability in corporate sustainability.</p>
+        </article>
 
-        <a class="article-card reveal reveal-delay-3" href="#">
+        <article class="article-card reveal reveal-delay-2">
           <div class="article-meta">
-            <span class="article-type">Analysis</span>
-            <span class="article-year">2023</span>
+            <span class="article-type">Media Feature</span>
+            <span class="article-year">2024</span>
           </div>
-          <h3 class="article-title">Anti-Corruption &amp; Private-Sector Integrity</h3>
-          <p class="article-publication">Governance Practitioners Network</p>
-          <p class="article-excerpt">Examining how integrity frameworks in the private sector align — or fail to align — with broader anti-corruption goals and public accountability mechanisms.</p>
-          <span class="article-read">Read →</span>
-        </a>
-
-        <a class="article-card reveal" href="#">
-          <div class="article-meta">
-            <span class="article-type">Essay</span>
-            <span class="article-year">2022</span>
-          </div>
-          <h3 class="article-title">Migration, Rights &amp; the Limits of Policy</h3>
-          <p class="article-publication">Human Rights &amp; Migration Journal</p>
-          <p class="article-excerpt">The moral calculus of migration policy — when legal frameworks fail to match the lived reality of people on the move.</p>
-          <span class="article-read">Read →</span>
-        </a>
-
-        <a class="article-card reveal reveal-delay-1" href="#">
-          <div class="article-meta">
-            <span class="article-type">Commentary</span>
-            <span class="article-year">2022</span>
-          </div>
-          <h3 class="article-title">How Governments Work — And How They Could Work Better</h3>
-          <p class="article-publication">Public Policy &amp; Society</p>
-          <p class="article-excerpt">A practitioner's reflection on institutional design, political systems and the persistent gap between good policy and good governance.</p>
-          <span class="article-read">Read →</span>
-        </a>
+          <h3 class="article-title">Business Integrity Club</h3>
+          <p class="article-publication">The Morning · Media coverage</p>
+          <p class="article-excerpt">A media feature covering the establishment and work of the Business Integrity Club and its focus on corporate integrity in Sri Lanka.</p>
+        </article>
 
       </div>
     </div>
